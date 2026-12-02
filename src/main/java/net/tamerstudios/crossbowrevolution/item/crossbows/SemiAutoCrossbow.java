@@ -86,6 +86,7 @@ public class SemiAutoCrossbow extends ProjectileWeaponItem {
         int remainingCapacity = this.AMMO_CAPACITY - loadedProjectiles.size();
         loadedProjectiles.addAll(list.subList(0, Math.min(remainingCapacity, list.size())));
         crossbowStack.set(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.of(loadedProjectiles));
+        shooter.level().playSound(null, shooter.getX(), shooter.getY(), shooter.getZ(), SoundEvents.CROSSBOW_LOADING_END, SoundSource.PLAYERS, 1.0F, 1.0F);
         return true;
     }
 
