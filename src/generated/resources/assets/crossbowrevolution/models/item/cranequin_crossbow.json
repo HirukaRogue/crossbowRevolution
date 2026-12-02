@@ -1,0 +1,126 @@
+{
+  "parent": "minecraft:item/crossbow",
+  "overrides": [
+    {
+      "model": "crossbowrevolution:item/cranequin_crossbow_pulling_0",
+      "predicate": {
+        "minecraft:pulling": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/cranequin_crossbow_pulling_1",
+      "predicate": {
+        "minecraft:pull": 0.25,
+        "minecraft:pulling": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/cranequin_crossbow_pulling_2",
+      "predicate": {
+        "minecraft:pull": 0.5,
+        "minecraft:pulling": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/cranequin_crossbow_pulling_3",
+      "predicate": {
+        "minecraft:pull": 0.75,
+        "minecraft:pulling": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/cranequin_crossbow_arrow",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 1.0,
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/cranequin_crossbow_bolt",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 2.0,
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/cranequin_crossbow_iron_arrow",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 3.0,
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/cranequin_crossbow_iron_bolt",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 4.0,
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/cranequin_crossbow_bomb_arrow",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 5.0,
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/cranequin_crossbow_bomb_bolt",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 6.0,
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/cranequin_crossbow_diamond_arrow",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 7.0,
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/cranequin_crossbow_diamond_bolt",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 8.0,
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/cranequin_crossbow_enchanted_arrow",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 9.0,
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/cranequin_crossbow_enchanted_bolt",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 10.0,
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/cranequin_crossbow_potion_arrow",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 11.0,
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/cranequin_crossbow_potion_bolt",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 12.0,
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/cranequin_crossbow_firework",
+      "predicate": {
+        "minecraft:charged": 1.0,
+        "minecraft:firework": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "crossbowrevolution:item/cranequin_crossbow_standby"
+  }
+}

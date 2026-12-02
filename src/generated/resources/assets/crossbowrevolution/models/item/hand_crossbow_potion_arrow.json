@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/crossbow",
+  "textures": {
+    "layer0": "crossbowrevolution:item/hand_crossbow_potion_arrow_base",
+    "layer1": "crossbowrevolution:item/hand_crossbow_potion_arrow"
+  }
+}
