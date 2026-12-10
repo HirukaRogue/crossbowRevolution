@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/crossbow",
+  "textures": {
+    "layer0": "crossbowrevolution:item/semi-auto_crossbow_rearm_0"
+  }
+}

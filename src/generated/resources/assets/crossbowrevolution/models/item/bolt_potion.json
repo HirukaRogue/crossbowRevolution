@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "crossbowrevolution:item/bolt_potion_base",
+    "layer1": "crossbowrevolution:item/bolt_potion"
+  }
+}

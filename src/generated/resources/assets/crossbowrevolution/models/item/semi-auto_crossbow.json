@@ -1,0 +1,63 @@
+{
+  "parent": "minecraft:item/crossbow",
+  "overrides": [
+    {
+      "model": "crossbowrevolution:item/semi-auto_crossbow_rearm_0",
+      "predicate": {
+        "minecraft:pulling": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/semi-auto_crossbow_rearm_1",
+      "predicate": {
+        "minecraft:pull": 0.5,
+        "minecraft:pulling": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/semi-auto_crossbow_bolt",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 2.0,
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/semi-auto_crossbow_iron_bolt",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 4.0,
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/semi-auto_crossbow_bomb_bolt",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 6.0,
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/semi-auto_crossbow_diamond_bolt",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 8.0,
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/semi-auto_crossbow_enchanted_bolt",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 10.0,
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "crossbowrevolution:item/semi-auto_crossbow_potion_bolt",
+      "predicate": {
+        "crossbowrevolution:ammo_type": 12.0,
+        "minecraft:charged": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "crossbowrevolution:item/semi-auto_crossbow_standby"
+  }
+}

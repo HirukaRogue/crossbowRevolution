@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/crossbow",
+  "textures": {
+    "layer0": "crossbowrevolution:item/semi-auto_crossbow_launch",
+    "layer1": "crossbowrevolution:item/bolt"
+  }
+}
