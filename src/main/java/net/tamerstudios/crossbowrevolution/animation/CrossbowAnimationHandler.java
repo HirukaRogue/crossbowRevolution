@@ -1,11 +1,14 @@
 package net.tamerstudios.crossbowrevolution.animation;
 
 import net.minecraft.util.Mth;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ChargedProjectiles;
 
 import net.tamerstudios.crossbowrevolution.item.crossbows.NormalCrossbow;
 import net.tamerstudios.crossbowrevolution.item.crossbows.CranequinCrossbow;
+import net.tamerstudios.crossbowrevolution.item.crossbows.SemiAutoCrossbow;
 
 public final class CrossbowAnimationHandler {
 
@@ -114,6 +117,10 @@ public final class CrossbowAnimationHandler {
 
         if (stack.getItem() instanceof CranequinCrossbow) {
             return CranequinCrossbow.isCharged(stack);
+        }
+
+        if (stack.getItem() instanceof SemiAutoCrossbow) {
+            return !stack.getOrDefault(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY).isEmpty();
         }
 
         return false;

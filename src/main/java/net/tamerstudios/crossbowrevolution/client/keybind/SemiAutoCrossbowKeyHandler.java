@@ -1,4 +1,4 @@
-package net.tamerstudios.crossbowrevolution.client.renderer;
+package net.tamerstudios.crossbowrevolution.client.keybind;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.InteractionHand;
@@ -14,7 +14,6 @@ import net.tamerstudios.crossbowrevolution.network.ReloadSemiAutoCrossbowPayload
 
 @EventBusSubscriber(
         modid = CrossbowRevolutionMain.MOD_ID,
-        bus = EventBusSubscriber.Bus.GAME,
         value = Dist.CLIENT
 )
 public final class SemiAutoCrossbowKeyHandler {

@@ -1,4 +1,16 @@
 {
+  "item.crossbowrevolution.bolt": "Bolt",
+  "item.crossbowrevolution.iron_bolt": "Iron Bolt",
+  "item.crossbowrevolution.bomb_bolt": "Bomb Bolt",
+  "item.crossbowrevolution.diamond_bolt": "Diamond Bolt",
+  "item.crossbowrevolution.iron_arrow": "Iron Arrow",
+  "item.crossbowrevolution.bomb_arrow": "Bomb Arrow",
+  "item.crossbowrevolution.diamond_arrow": "Diamond Arrow",
+  "item.crossbowrevolution.enchanted_arrow": "Enchanted Arrow",
+  "item.crossbowrevolution.enchanted_bolt": "Enchanted Bolt",
+  "item.crossbowrevolution.potion_arrow": "Potion Arrow",
+  "item.crossbowrevolution.potion_bolt": "Potion Bolt",
+  "item.crossbowrevolution.semi-auto_crossbow": "Semi-Automatic Crossbow",
   "key.categories.crossbowrevolution": "Crossbow Revolution",
   "key.crossbowrevolution.reload_semi_auto": "Reload semi-automatic crossbow"
 }

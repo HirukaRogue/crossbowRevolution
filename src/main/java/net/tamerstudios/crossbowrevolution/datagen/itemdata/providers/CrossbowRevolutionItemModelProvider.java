@@ -25,12 +25,15 @@ public class CrossbowRevolutionItemModelProvider extends ItemModelProvider {
     public static final List<Supplier<Item>> BASIC_ITEM = new ArrayList<>();
     public static final List<Supplier<CrossbowItemData>> NORMAL_CROSSBOW_ITEM = new ArrayList<>();
     public static final List<Supplier<CrossbowItemData>> CRANEQUIN_CROSSBOW_ITEM = new ArrayList<>();
+    public static final List<Supplier<CrossbowItemData>> SEMI_AUTO_CROSSBOW_ITEM = new ArrayList<>();
+    public static final List<Supplier<PotionAmmoItemData>> POTION_AMMO_ITEM = new ArrayList<>();
 
     private static final ResourceLocation PULLING = ResourceLocation.fromNamespaceAndPath("minecraft", "pulling");
     private static final ResourceLocation PULL = ResourceLocation.fromNamespaceAndPath("minecraft", "pull");
     private static final ResourceLocation CHARGED = ResourceLocation.fromNamespaceAndPath("minecraft", "charged");
     private static final ResourceLocation FIREWORK = ResourceLocation.fromNamespaceAndPath("minecraft", "firework");
     private static final ResourceLocation AMMO_TYPE = ResourceLocation.fromNamespaceAndPath(CrossbowRevolutionMain.MOD_ID, "ammo_type");
+    private static final ResourceLocation GENERATED_ITEM = ResourceLocation.fromNamespaceAndPath("minecraft", "item/generated");
     private static final int PULLING_ANIMATION_FRAME_TIME = 2;
     private static final int PULLING_ANIMATION_FRAME_COUNT = 8;
 
@@ -42,6 +45,22 @@ public class CrossbowRevolutionItemModelProvider extends ItemModelProvider {
     }
 
     public record CrossbowItemData(Supplier<Item> item, int pullingFrames, PotionBaseTexture potionBaseTexture) {
+    }
+
+    public enum PotionAmmoModelType {
+        ARROW("arrow_potion_base", "arrow_potion"),
+        BOLT("bolt_potion_base", "bolt_potion");
+
+        private final ResourceLocation baseTexture;
+        private final ResourceLocation potionTexture;
+
+        PotionAmmoModelType(String baseTexture, String potionTexture) {
+            this.baseTexture = ResourceLocation.fromNamespaceAndPath(CrossbowRevolutionMain.MOD_ID, "item/" + baseTexture);
+            this.potionTexture = ResourceLocation.fromNamespaceAndPath(CrossbowRevolutionMain.MOD_ID, "item/" + potionTexture);
+        }
+    }
+
+    public record PotionAmmoItemData(Supplier<Item> item, PotionAmmoModelType type) {
     }
 
     public CrossbowRevolutionItemModelProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
@@ -82,6 +101,11 @@ public class CrossbowRevolutionItemModelProvider extends ItemModelProvider {
             }
         }
 
+        for (Supplier<PotionAmmoItemData> supplier : POTION_AMMO_ITEM) {
+            PotionAmmoItemData data = supplier.get();
+            this.potionAmmoItem(data.item().get(), data.type());
+        }
+
         for (Supplier<CrossbowItemData> supplier : NORMAL_CROSSBOW_ITEM) {
             CrossbowItemData data = supplier.get();
             this.normalCrossbowItem(data.item().get(), data.pullingFrames(), data.potionBaseTexture());
@@ -91,6 +115,26 @@ public class CrossbowRevolutionItemModelProvider extends ItemModelProvider {
             CrossbowItemData data = supplier.get();
             this.cranequinCrossbowItem(data.item().get(), data.pullingFrames(), data.potionBaseTexture());
         }
+
+        for (Supplier<CrossbowItemData> supplier : SEMI_AUTO_CROSSBOW_ITEM) {
+            CrossbowItemData data = supplier.get();
+            this.semiAutoCrossbowItem(data.item().get(), data.pullingFrames(), data.potionBaseTexture());
+        }
+    }
+
+    private void potionAmmoItem(Item item, PotionAmmoModelType type) {
+        String itemName = BuiltInRegistries.ITEM.getKey(item).getPath();
+        this.getBuilder(itemName)
+                .parent(this.getExistingFile(GENERATED_ITEM))
+                .texture("layer0", type.baseTexture)
+                .texture("layer1", type.potionTexture);
+    }
+
+    private void texturedItem(Item item, String textureName) {
+        String itemName = BuiltInRegistries.ITEM.getKey(item).getPath();
+        this.getBuilder(itemName)
+                .parent(this.getExistingFile(GENERATED_ITEM))
+                .texture("layer0", modLoc("item/" + textureName));
     }
 
     private void normalCrossbowItem(Item item, int pullingFrames, PotionBaseTexture potionBaseTexture) {
@@ -221,5 +265,53 @@ public class CrossbowRevolutionItemModelProvider extends ItemModelProvider {
                 .predicate(FIREWORK, 1.0F)
                 .model(fireworkModel)
                 .end();
+    }
+
+    private void semiAutoCrossbowItem(Item item, int rearmFrames, PotionBaseTexture potionBaseTexture) {
+        if (rearmFrames < 1) {
+            throw new IllegalArgumentException("A semi-auto crossbow must have at least one pulling frame");
+        }
+
+        Objects.requireNonNull(potionBaseTexture, "potionBaseTexture");
+
+        String itemName = BuiltInRegistries.ITEM.getKey(item).getPath();
+        String texturePrefix = itemName.endsWith("_standby")
+                ? itemName.substring(0, itemName.length() - "_standby".length())
+                : itemName;
+
+        ItemModelBuilder model = this.getBuilder(itemName)
+                .parent(this.getExistingFile(mcLoc("item/crossbow")))
+                .texture("layer0", modLoc("item/" + texturePrefix + "_standby"));
+
+        for (int frame = 0; frame < rearmFrames; frame++) {
+            String frameSuffix = rearmFrames == 1 ? "" : "_" + frame;
+            ItemModelBuilder pullingModel = this.getBuilder(texturePrefix + "_rearm" + frameSuffix)
+                    .parent(this.getExistingFile(mcLoc("item/crossbow")))
+                    .texture("layer0", modLoc("item/" + texturePrefix + "_rearm" + frameSuffix));
+
+            ItemModelBuilder.OverrideBuilder pullingOverride = model.override()
+                    .predicate(PULLING, 1.0F);
+            if (frame > 0) {
+                pullingOverride.predicate(PULL, (float) frame / rearmFrames);
+            }
+            pullingOverride.model(pullingModel).end();
+        }
+
+        for (CrossbowItemModelProperties.AmmoType ammoType : CrossbowItemModelProperties.AmmoType.values()) {
+            if (!"bolt".equals(ammoType.projectileType())) {
+                continue;
+            }
+
+            ItemModelBuilder ammoModel = this.getBuilder(texturePrefix + "_" + ammoType.textureName())
+                    .parent(this.getExistingFile(mcLoc("item/crossbow")))
+                    .texture("layer0", modLoc("item/" + texturePrefix + "_launch"))
+                    .texture("layer1", modLoc("item/bolt"));
+
+            model.override()
+                    .predicate(CHARGED, 1.0F)
+                    .predicate(AMMO_TYPE, ammoType.propertyValue())
+                    .model(ammoModel)
+                    .end();
+        }
     }
 }

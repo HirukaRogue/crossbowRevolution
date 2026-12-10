@@ -8,10 +8,13 @@ import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
@@ -24,7 +27,10 @@ import net.tamerstudios.crossbowrevolution.datagen.genericdata.providers.Crossbo
 import net.tamerstudios.crossbowrevolution.datagen.itemdata.ItemDataBuilder;
 import net.tamerstudios.crossbowrevolution.datagen.itemdata.providers.CrossbowRevolutionItemModelProvider;
 import net.tamerstudios.crossbowrevolution.datagen.itemdata.providers.CrossbowRevolutionItemModelProvider.PotionBaseTexture;
+import net.tamerstudios.crossbowrevolution.datagen.itemdata.providers.CrossbowRevolutionItemModelProvider.PotionAmmoModelType;
 import net.tamerstudios.crossbowrevolution.datagen.itemdata.providers.CrossbowRevolutionItemTagProvider;
+import net.tamerstudios.crossbowrevolution.miscelaneous.tagdata.TagForItems;
+import net.tamerstudios.crossbowrevolution.registries.AmmoRegistries;
 import net.tamerstudios.crossbowrevolution.registries.CrossbowItemRegistries;
 import net.tamerstudios.crossbowrevolution.tags.CrossbowRevolutionTags;
 import org.slf4j.Logger;
@@ -78,7 +84,6 @@ public class MainDataGen {
         LOGGER.info("Starting registering on datagen...");
         try {
             LOGGER.info("Registering stuffs...");
-
             //
             //  Crossbows
             //
@@ -104,6 +109,73 @@ public class MainDataGen {
             ItemDataBuilder.item(CrossbowItemRegistries.HEAVY_CRANEQUIN.get())
                     .cranequinCrossbowItem(4, PotionBaseTexture.GLOBAL)
                     .addToTag(CrossbowRevolutionTags.Items.CROSSBOWS)
+                    .build();
+
+            //Semi-auto Crossbow
+            ItemDataBuilder.item(CrossbowItemRegistries.SEMI_AUTO_CROSSBOW.get())
+                    .semiAutoCrossbowItem(2, PotionBaseTexture.ITEM_SPECIFIC)
+                    .addToTag(CrossbowRevolutionTags.Items.CROSSBOWS)
+                    .build();
+
+            //
+            //  Ammo
+            //
+
+            //Bolts
+            ItemDataBuilder.item(AmmoRegistries.BOLT.get())
+                    .basicItem()
+                    .addToTag(CrossbowRevolutionTags.Items.BOLTS)
+                    .build();
+
+            ItemDataBuilder.item(AmmoRegistries.IRON_BOLT.get())
+                    .basicItem()
+                    .addToTag(CrossbowRevolutionTags.Items.BOLTS)
+                    .build();
+
+            ItemDataBuilder.item(AmmoRegistries.DIAMOND_BOLT.get())
+                    .basicItem()
+                    .addToTag(CrossbowRevolutionTags.Items.BOLTS)
+                    .build();
+
+            ItemDataBuilder.item(AmmoRegistries.POTION_BOLT.get())
+                    .potionAmmoItem(PotionAmmoModelType.BOLT)
+                    .addToTag(CrossbowRevolutionTags.Items.BOLTS)
+                    .build();
+
+            ItemDataBuilder.item(AmmoRegistries.ENCHANTED_BOLT.get())
+                    .basicItem()
+                    .addToTag(CrossbowRevolutionTags.Items.BOLTS)
+                    .build();
+
+            ItemDataBuilder.item(AmmoRegistries.BOMB_BOLT.get())
+                    .basicItem()
+                    .addToTag(CrossbowRevolutionTags.Items.BOLTS)
+                    .build();
+
+            //Arrows
+            ItemDataBuilder.item(AmmoRegistries.IRON_ARROW.get())
+                    .basicItem()
+                    .addToTag(ItemTags.ARROWS)
+                    .build();
+
+            ItemDataBuilder.item(AmmoRegistries.DIAMOND_ARROW.get())
+                    .basicItem()
+                    .addToTag(ItemTags.ARROWS)
+                    .build();
+
+            ItemDataBuilder.item(AmmoRegistries.POTION_ARROW.get())
+                    .potionAmmoItem(PotionAmmoModelType.ARROW)
+                    .addToTag(ItemTags.ARROWS)
+                    .build();
+
+            ItemDataBuilder.item(AmmoRegistries.ENCHANTED_ARROW.get())
+                    .basicItem()
+                    .addToTag(ItemTags.ARROWS)
+                    .build();
+
+            ItemDataBuilder.item(AmmoRegistries.BOMB_ARROW.get())
+                    .basicItem()
+                    .addToTag(ItemTags.ARROWS)
                     .build();
 
             LOGGER.info("Datagen complete!");

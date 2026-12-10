@@ -9,22 +9,22 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.tamerstudios.crossbowrevolution.CrossbowRevolutionMain;
 import net.tamerstudios.crossbowrevolution.item.crossbows.NormalCrossbow;
 import net.tamerstudios.crossbowrevolution.item.crossbows.CranequinCrossbow;
+import net.tamerstudios.crossbowrevolution.item.crossbows.SemiAutoCrossbow;
 
 public final class CrossbowItemRegistries {
 
     public static final DeferredRegister.Items ITEMS =
             DeferredRegister.createItems(CrossbowRevolutionMain.MOD_ID);
 
-    private CrossbowItemRegistries() {
-    }
-
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }
 
     //
-    // Item registries
+    // Crossbow registries
     //
+
+    //== Normal Crossbows ==
 
     //hand crossbow
     public static final DeferredItem<NormalCrossbow> HAND_CROSSBOW =
@@ -48,6 +48,8 @@ public final class CrossbowItemRegistries {
                             NormalCrossbow.FirstPersonHoldStyle.TWO_HANDED
                     ));
 
+    //== cranequin Crossbows
+
     //cranequin crossbow
     public static final DeferredItem<CranequinCrossbow> NORMAL_CRANEQUIN =
             ITEMS.register("cranequin_crossbow",
@@ -66,6 +68,19 @@ public final class CrossbowItemRegistries {
                             8.0F,
                             15,
                             2.0F
+                    ));
+
+    //== Special Crossbows ==
+
+    //semi-auto crossbow
+    public static final DeferredItem<SemiAutoCrossbow> SEMI_AUTO_CROSSBOW =
+            ITEMS.register("semi-auto_crossbow",
+                    properties -> new SemiAutoCrossbow(
+                            new Item.Properties().durability(600),
+                            1.0F,
+                            7,
+                            0.5F,
+                            3
                     ));
 
 

@@ -6,8 +6,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.tamerstudios.crossbowrevolution.CrossbowRevolutionMain;
 
 @EventBusSubscriber(
-        modid = CrossbowRevolutionMain.MOD_ID,
-        bus = EventBusSubscriber.Bus.MOD
+        modid = CrossbowRevolutionMain.MOD_ID
 )
 public final class CrossbowRevolutionNetwork {
     private CrossbowRevolutionNetwork() {
@@ -15,7 +14,7 @@ public final class CrossbowRevolutionNetwork {
 
     @SubscribeEvent
     public static void registerPayloadHandlers(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToServer(
+        event.registrar("R").playToServer(
                 ReloadSemiAutoCrossbowPayload.TYPE,
                 ReloadSemiAutoCrossbowPayload.STREAM_CODEC,
                 ReloadSemiAutoCrossbowPayload::handle

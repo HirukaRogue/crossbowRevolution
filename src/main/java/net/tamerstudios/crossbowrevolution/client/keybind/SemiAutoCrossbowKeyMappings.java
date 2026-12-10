@@ -1,4 +1,4 @@
-package net.tamerstudios.crossbowrevolution.client.renderer;
+package net.tamerstudios.crossbowrevolution.client.keybind;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
@@ -11,7 +11,6 @@ import org.lwjgl.glfw.GLFW;
 
 @EventBusSubscriber(
         modid = CrossbowRevolutionMain.MOD_ID,
-        bus = EventBusSubscriber.Bus.MOD,
         value = Dist.CLIENT
 )
 public final class SemiAutoCrossbowKeyMappings {

@@ -177,8 +177,7 @@ public class CranequinCrossbow extends ProjectileWeaponItem {
             ChargedProjectiles chargedprojectiles = weapon.set(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY);
 
             if (chargedprojectiles != null && !chargedprojectiles.isEmpty()) {
-                boolean hasBolt = chargedprojectiles.getItems().stream().anyMatch(stack -> stack.is(CrossbowRevolutionTags.Items.BOLTS));
-                this.shoot(serverLevel, shooter, hand, weapon, chargedprojectiles.getItems(), hasBolt ? velocity * 2.0F : velocity, inaccuracy, shooter instanceof Player, target);
+                this.shoot(serverLevel, shooter, hand, weapon, chargedprojectiles.getItems(), velocity, inaccuracy, shooter instanceof Player, target);
                 if (shooter instanceof ServerPlayer serverPlayer) {
                     CriteriaTriggers.SHOT_CROSSBOW.trigger(serverPlayer, weapon);
                     serverPlayer.awardStat(Stats.ITEM_USED.get(weapon.getItem()));
